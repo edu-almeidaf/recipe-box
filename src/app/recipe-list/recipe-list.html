@@ -1,14 +1,18 @@
-<div class="recipe-selector">
-  <button class="btn-select" (click)="selectCarbonara()">Carregar Carbonara</button>
-  <button class="btn-select" (click)="selectCaprese()">Carregar Caprese</button>
+<div class="flex justify-center items-center gap-4 mb-6 w-full">
+  <input 
+    type="text" 
+    class="input input-bordered w-full max-w-lg bg-gray-800/40 backdrop-blur-md text-white border-white/10 focus:border-blue-500 focus:outline-none placeholder-gray-500" 
+    [ngModel]="searchTerm()" 
+    (ngModelChange)="searchTerm.set($event)" 
+    placeholder="Buscar receitas..." 
+  />
+  <a class="btn btn-primary text-white font-semibold rounded-lg px-5 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-200" routerLink="/recipes/new">Nova Receita</a>
 </div>
 
-<div class="servings-control">
-  <span class="label">Servings: <strong class="value">{{ servings() }}</strong></span>
-  <div class="buttons">
-    <button class="btn-adjust" (click)="decrementServings()">-</button>
-    <button class="btn-adjust" (click)="incrementServings()">+</button>
-  </div>
+<div class="flex justify-center gap-4 mb-6 flex-wrap">
+  @for (r of filteredRecipes(); track r.id) {
+    <a class="btn btn-neutral bg-white/5 border-white/10 hover:border-blue-500 hover:bg-white/10 text-white font-semibold rounded-lg px-6 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-500/25 transition-all duration-200" [routerLink]="['/recipes', r.id]">
+      Carregar {{ r.name }} <span class="badge badge-ghost text-xs ml-2 bg-white/10 border-none text-white">{{ r.difficulty | difficultyBadge }}</span>
+    </a>
+  }
 </div>
-
-<app-recipe-detail [recipe]="recipe()" [servings]="servings()"></app-recipe-detail>

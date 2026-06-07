@@ -1,31 +1,24 @@
-import { Component, signal } from '@angular/core';
-import { RecipeDetail } from '../recipe-detail/recipe-detail';
+import { Component, signal, computed, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { RecipeModel } from '../models';
-import { MOCK_RECIPES } from '../mock-recipes';
+import { Recipe } from '../recipe';
+import { DifficultyBadgePipe } from '../difficulty-badge-pipe';
 
 @Component({
   selector: 'app-recipe-list',
-  imports: [RecipeDetail],
-  templateUrl: './recipe-list.html',
-  styleUrl: './recipe-list.css'
+  imports: [FormsModule, RouterLink, DifficultyBadgePipe],
+  templateUrl: './recipe-list.html'
 })
 export class RecipeList {
-  protected readonly recipe = signal<RecipeModel>(MOCK_RECIPES[0]);
-  protected readonly servings = signal<number>(4);
+  private readonly recipeService = inject(Recipe);
 
-  protected selectCarbonara(): void {
-    this.recipe.set(MOCK_RECIPES[0]);
-  }
+  protected readonly searchTerm = signal<string>('');
 
-  protected selectCaprese(): void {
-    this.recipe.set(MOCK_RECIPES[1]);
-  }
-
-  protected incrementServings(): void {
-    this.servings.update((s: number): number => s + 1);
-  }
-
-  protected decrementServings(): void {
-    this.servings.update((s: number): number => s > 1 ? s - 1 : 1);
-  }
+  protected readonly filteredRecipes = computed<RecipeModel[]>(() => {
+    const term = this.searchTerm().toLowerCase();
+    return this.recipeService.getRecipes().filter((r: RecipeModel): boolean =>
+      r.name.toLowerCase().includes(term)
+    );
+  });
 }

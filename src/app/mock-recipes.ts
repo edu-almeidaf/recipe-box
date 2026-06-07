@@ -2,7 +2,7 @@ import { RecipeModel } from './models';
 
 export const MOCK_RECIPES: RecipeModel[] = [
   {
-    id: 1,
+    id: '1',
     name: 'Spaghetti Carbonara',
     description: 'A classic Italian pasta dish.',
     imgUrl: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?w=500&auto=format&fit=crop',
@@ -14,9 +14,10 @@ export const MOCK_RECIPES: RecipeModel[] = [
       { name: 'Pecorino Romano Cheese', quantity: 50, unit: 'g' },
       { name: 'Black Pepper', quantity: 1, unit: 'tsp' },
     ],
+    difficulty: 'medio',
   },
   {
-    id: 2,
+    id: '2',
     name: 'Caprese Salad',
     description: 'A simple and refreshing Italian salad.',
     imgUrl: 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=500&auto=format&fit=crop',
@@ -27,5 +28,6 @@ export const MOCK_RECIPES: RecipeModel[] = [
       { name: 'Fresh Basil', quantity: 1, unit: 'bunch' },
       { name: 'Extra Virgin Olive Oil', quantity: 2, unit: 'tbsp' },
     ],
+    difficulty: 'facil',
   },
 ];
