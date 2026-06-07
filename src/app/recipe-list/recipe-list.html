@@ -1,0 +1,14 @@
+<div class="recipe-selector">
+  <button class="btn-select" (click)="selectCarbonara()">Carregar Carbonara</button>
+  <button class="btn-select" (click)="selectCaprese()">Carregar Caprese</button>
+</div>
+
+<div class="servings-control">
+  <span class="label">Servings: <strong class="value">{{ servings() }}</strong></span>
+  <div class="buttons">
+    <button class="btn-adjust" (click)="decrementServings()">-</button>
+    <button class="btn-adjust" (click)="incrementServings()">+</button>
+  </div>
+</div>
+
+<app-recipe-detail [recipe]="recipe()" [servings]="servings()"></app-recipe-detail>

@@ -1,0 +1,30 @@
+<div class="recipe-card">
+  <div class="image-wrapper">
+    <img class="recipe-image" [src]="recipe().imgUrl" alt="Imagem de {{ recipe().name }}" />
+  </div>
+  <div class="recipe-info">
+    <div class="title-row">
+      <h2 class="recipe-name">{{ recipe().name }}</h2>
+      <button class="btn-favorite" (click)="toggleFavorite()" aria-label="Favoritar receita">
+        @if (isFavorite()) {
+          <span class="star-icon filled">★</span>
+        } @else {
+          <span class="star-icon empty">☆</span>
+        }
+      </button>
+    </div>
+    <p class="recipe-description">{{ recipe().description }}</p>
+  </div>
+</div>
+
+<div class="ingredients-card">
+  <h3 class="ingredients-title">Ingredientes recalculados</h3>
+  <ul class="ingredients-list">
+    @for (ing of adjustedIngredients(); track ing.name) {
+      <li class="ingredient-item">
+        <span class="ingredient-name">{{ ing.name }}</span>
+        <span class="ingredient-quantity">{{ ing.quantity }} {{ ing.unit }}</span>
+      </li>
+    }
+  </ul>
+</div>
